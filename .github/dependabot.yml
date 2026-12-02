@@ -4,11 +4,18 @@ updates:
   - package-ecosystem: "composer"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
       time: "08:00"
       timezone: "Europe/Paris"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 2
+    allow:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
     groups:
+      security-updates:
+        applies-to: "security-updates"
+        patterns: ["*"]
       routine-updates:
         applies-to: "version-updates"
         patterns: ["*"]
@@ -17,11 +24,18 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
       time: "08:00"
       timezone: "Europe/Paris"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 2
+    allow:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
     groups:
+      security-updates:
+        applies-to: "security-updates"
+        patterns: ["*"]
       routine-updates:
         applies-to: "version-updates"
         patterns: ["*"]
@@ -32,5 +46,8 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-    open-pull-requests-limit: 3
-
+    open-pull-requests-limit: 1
+    groups:
+      routine-updates:
+        applies-to: "version-updates"
+        patterns: ["*"]
